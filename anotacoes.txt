@@ -1,0 +1,53 @@
+type hint - termo geral para qulquer dica de tipo adicionada ao codigo
+type hinting - a ação de adicionar essas dicas de tipo
+annotation - qualquer anotação extra no codigo python (não só de tipo)
+type annotation - uma annotation usada especificamente para tipos no python
+
+intalar o pyright - uv tool instal pyright
+rodar o arquivo com o pyright - pyright nomedoarquivo.pyright
+
+rodar o check type sem instalar - uvx mypy nomedoarquivo.py 
+
+configurar settings.json
+configurar pyproject.toml
+
+baixar ruff
+baixar prettier
+
+callables - callable é qualquer coisa que possa ser chamada, ou seja, executada 
+usando parenteses. (funções, métodos, classes, objetos, etc)
+
+Descrevendo assinaturas com 'collections.abc.Callable'
+Alem de tipar os parâmetros e o retorno de uma função, as vezes precisamos
+dizer que uma variavel ou um parâmetro é, ele mesmo, "do tipo função"
+
+Isso é muito comum em cenarios mais avançados, como em decoradores ou em funções 
+que recebem outras funções como argumento.
+
+Para esses casos, usamos o tipo especial 'Callable' do modulo 'collections.abc'
+Ele nos permite criar um 'contrato' ou 'etiqueta' que descreve qual tipo de função 
+esperamos receber
+
+Callable[[args], return] - em args colocamos o tipo dos argumentos e return o 
+tipo do retorno - Callable[[str], list[str]]
+
+A função pode receber qualquer tipo de argumento e nesse caso colocamos '...' no 
+args - Callable[..., None]
+
+- Covariância e contravariância em genéricos padrão
+Muitos genéricos são "collections", ou seja, podem ter algum tipo que vem de fora,
+como vimos em list[t], tuple[t, Iterable[t]] e outros.
+Então como podemos saber se c[t1] também é um tipo de c[t2]?
+Para distinguir isoo precisamos das características da collection e de como ela será usada.
+Aqui entra em ação a variância: covariância, contravariância e invariância.
+Obs: a variância pode ser escolhida pelo desenvolvedor ou inferida automaticamente.
+
+- covariância: quando um tipo descende do mesmo contrato do tipo anterior
+ex: bool é um subtipo de int, logo bool é covariante de int, ou seja, possuem
+o mesmo contrato (métodos etc)
+
+- contravariância: quando um subtipo 
+
+_ invariância - os tipos são iguais
+
+
